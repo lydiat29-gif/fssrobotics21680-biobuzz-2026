@@ -1,0 +1,39 @@
+package org.firstinspires.ftc.teamcode;
+
+import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import com.qualcomm.robotcore.hardware.DcMotor;
+
+@TeleOp(name = "_2627motors (Blocks to Java)")
+public class _2627motors extends LinearOpMode {
+
+  private DcMotor flywheel2;
+  private DcMotor flywheel1;
+
+  /**
+   * This OpMode offers Tank Drive style TeleOp control for a direct drive robot.
+   *
+   * In this Tank Drive mode, the left and right joysticks (up
+   * and down) drive the left and right motors, respectively.
+   */
+  @Override
+  public void runOpMode() {
+    flywheel2 = hardwareMap.get(DcMotor.class, "flywheel2");
+    flywheel1 = hardwareMap.get(DcMotor.class, "flywheel1");
+
+    waitForStart();
+    if (opModeIsActive()) {
+      // Put run blocks here.
+      while (opModeIsActive()) {
+        // Put loop blocks here.
+        // The Y axis of a joystick ranges from -1 in its topmost position to +1 in its bottommost position.
+        // We negate this value so that the topmost position corresponds to maximum forward power.
+        flywheel2.setPower(-gamepad1.left_stick_y);
+        flywheel1.setPower(-gamepad1.right_stick_y);
+        telemetry.addData("Left Pow", flywheel2.getPower());
+        telemetry.addData("Right Pow", flywheel1.getPower());
+        telemetry.update();
+      }
+    }
+  }
+}
